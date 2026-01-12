@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohan Rajesh Dasari - Software Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            /* UPDATE THE LINE BELOW */
+            background: linear-gradient(135deg, #374151 0%, #111827 100%);
+            min-height: 100vh;
+            color: #e5e7eb;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+            z-index: 1000;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            background: transparent;
+            color: #d1d5db;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            text-transform: capitalize;
+        }
+
+        .nav-btn:hover {
+            background: #1e293b;
+            color: white;
+        }
+
+        .nav-btn.active {
+            background: #9333ea;
+            color: white;
+        }
+
+        .hero {
+            padding-top: 7rem;
+            padding-bottom: 3rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .hero .tagline {
+            font-size: 1.2rem;
+            color: #d8b4fe;
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .contact-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .contact-btn.primary {
+            background: #9333ea;
+            color: white;
+        }
+
+        .contact-btn.primary:hover {
+            background: #7e22ce;
+        }
+
+        .contact-btn.secondary {
+            background: #1e293b;
+            color: white;
+        }
+
+        .contact-btn.secondary:hover {
+            background: #334155;
+        }
+
+        .content {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            padding: 0 1rem;
+        }
+
+        .content-box {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(12px);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::before {
+            content: "▸";
+            color: #a78bfa;
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: rgba(168, 85, 247, 0.4);
+            transform: translateX(5px);
+        }
+
+        .card h3 {
+            color: #d8b4fe;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-meta {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .card li {
+            color: #d1d5db;
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .card li::before {
+            content: "•";
+            color: #a78bfa;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .skill-card h3 {
+            color: #d8b4fe;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: rgba(147, 51, 234, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .cert-badge {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            display: flex;
+            align-items: start;
+            gap: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        .cert-badge:hover {
+            border-color: rgba(168, 85, 247, 0.4);
+            transform: scale(1.05);
+        }
+
+        .cert-icon {
+            color: #fbbf24;
+            font-size: 1.5rem;
+        }
+
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: #9333ea;
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-link:hover {
+            background: #7e22ce;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #9ca3af;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .nav-content {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<nav class="nav">
+    <div class="nav-content">
+        <div class="logo">MRD</div>
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showSection('about')">About</button>
+            <button class="nav-btn" onclick="showSection('education')">Education</button>
+            <button class="nav-btn" onclick="showSection('experience')">Experience</button>
+            <button class="nav-btn" onclick="showSection('projects')">Projects</button>
+            <button class="nav-btn" onclick="showSection('skills')">Skills</button>
+            <button class="nav-btn" onclick="showSection('certifications')">Certifications</button>
+        </div>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1>Mohan Rajesh Dasari</h1>
+    <p class="tagline">Software Engineer | ML Enthusiast | Graduate Teaching Assistant</p>
+
+    <div class="contact-links">
+        <a href="mailto:dasarimohanrajesh@gmail.com" class="contact-btn primary">
+            ✉ dasarimohanrajesh@gmail.com
+        </a>
+        <div class="contact-row">
+            <a href="https://www.linkedin.com/in/dasari-mohan-rajesh-04b3a2220" target="_blank" class="contact-btn secondary">
+                🔗 LinkedIn
+            </a>
+            <a href="tel:+14702226458" class="contact-btn secondary">
+                📞 470-222-6458
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="content">
+    <div class="content-box">
+        <div id="about" class="section active">
+            <h2 class="section-title">About Me</h2>
+            <p style="color:  #e5e7eb; line-height: 1.8; margin-bottom: 1rem;">
+                I'm a motivated Computer Science graduate student at Kennesaw State University with a 3.66 GPA,
+                currently working as a Graduate Teaching Assistant. I specialize in data analysis, machine learning,
+                and cloud technologies, with hands-on experience in building scalable solutions across AWS, Azure, and GCP.
+            </p>
+            <p style="color:  #e5e7eb; line-height: 1.8;">
+                My research has been published in prestigious venues including IEEE conferences and the Journal of Survey
+                in Fisheries Sciences. I'm passionate about leveraging AI and cloud computing to create innovative solutions
+                that make a real-world impact, from agricultural disease detection to enterprise data analytics.
+            </p>
+        </div>
+
+        <div id="education" class="section">
+            <h2 class="section-title">Education</h2>
+            <div class="card">
+                <h3>Kennesaw State University</h3>
+                <p class="card-meta">2024 - 2025 | Marietta, GA</p>
+                <p style="color: #d1d5db; font-size: 1.1rem;">Master of Science in Computer Science</p>
+                <p style="color: #34d399; font-weight: 600; margin-top: 0.5rem;">GPA: 3.66/4.0</p>
+            </div>
+            <div class="card">
+                <h3>Koneru Lakshmaiah University</h3>
+                <p class="card-meta">2024 | India</p>
+                <p style="color: #d1d5db; font-size: 1.1rem;">Bachelor of Technology in Computer Science</p>
+                <p style="color: #34d399; font-weight: 600; margin-top: 0.5rem;">GPA: 9.0/10</p>
+                <p style="color: #9ca3af; margin-top: 0.5rem;">Minor: Cloud Computing</p>
+            </div>
+        </div>
+
+        <div id="experience" class="section">
+            <h2 class="section-title">Experience</h2>
+            <div class="card">
+                <h3>Graduate Teaching Assistant</h3>
+                <p class="card-meta">Kennesaw State University | Jan 2025 – Dec 2025</p>
+                <ul>
+                    <li>Supported instruction of 50+ undergraduate students through labs, assignments, and discussions, improving average exam performance by 15%</li>
+                    <li>Coordinated exam review sessions and student-led discussions that boosted engagement and comprehension</li>
+                    <li>Assisted in teaching Computer Forensics, Data Analytics, Data Communication and Networking, and Wireless Security</li>
+                    <li>Integrated Python and SQL-based labs into coursework, streamlining student learning and feedback cycles</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="projects" class="section">
+            <h2 class="section-title">Published Research & Projects</h2>
+
+            <div class="card">
+                <h3>Real-Time Precision Monitoring & Detection System for Rice Plant Diseases</h3>
+                <p class="card-meta">Jan 2024 – Apr 2024 | Journal of Survey in Fisheries Sciences</p>
+                <ul>
+                    <li>Built a machine learning pipeline achieving 89% detection accuracy from live field data.</li>
+                    <li>Integrated a cloud-based ingestion system enabling real-time agricultural interventions.</li>
+                    <li>Published findings in a peer-reviewed scientific journal.</li>
+                </ul>
+                <a href="https://sifisheriessciences.com/index.php/journal/article/view/1664" target="_blank" class="btn-link">
+                    📄 View Journal Publication
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Plant Disease Detection using Convolutional Neural Networks</h3>
+                <p class="card-meta">Jul 2023 – Nov 2023 | IEEE Conference (ICCCI)</p>
+                <ul>
+                    <li>Developed a CNN achieving 92% accuracy on plant image datasets.</li>
+                    <li>Reduced training time by 30% with GPU acceleration and hyperparameter tuning.</li>
+                    <li>Presented and published in the IEEE International Conference on Computer Communication and Informatics.</li>
+                </ul>
+                <a href="https://ieeexplore.ieee.org/document/10128589" target="_blank" class="btn-link">
+                    📄 View IEEE Xplore Paper
+                </a>
+            </div>
+        </div>
+
+        <div id="skills" class="section">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Programming Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">C</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Web Development</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Databases</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MySQL</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Cloud Platforms</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">Microsoft Azure</span>
+                        <span class="skill-tag">Google Cloud Platform</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="certifications" class="section">
+            <h2 class="section-title">Professional Certifications</h2>
+            <div class="cert-grid">
+
+                <a href="certs/aws_developer.pdf" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="cert-badge">
+                        <div class="cert-icon">☁️</div>
+                        <div>AWS Certified Developer Associate</div>
+                    </div>
+                </a>
+                <a href="certs/aws_practitioner.pdf" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="cert-badge">
+                        <div class="cert-icon">☁️</div>
+                        <div>AWS Certified Cloud Practitioner</div>
+                    </div>
+                </a>
+
+                <a href="certs/gcp_pca.pdf" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="cert-badge">
+                        <div class="cert-icon">🌍</div>
+                        <div>GCP Professional Cloud Architect</div>
+                    </div>
+                </a>
+                <a href="certs/gcp_ace.pdf" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="cert-badge">
+                        <div class="cert-icon">🌍</div>
+                        <div>GCP Associate Cloud Engineer</div>
+                    </div>
+                </a>
+
+                <a href="certs/azure_devops.pdf" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="cert-badge">
+                        <div class="cert-icon">🔷</div>
+                        <div>Azure DevOps Engineer Expert</div>
+                    </div>
+                </a>
+                <a href="certs/azure_developer.pdf" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="cert-badge">
+                        <div class="cert-icon">🔷</div>
+                        <div>Azure Developer Associate</div>
+                    </div>
+                </a>
+                <a href="certs/azure_fundamentals.pdf" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="cert-badge">
+                        <div class="cert-icon">🔷</div>
+                        <div>Azure Fundamentals</div>
+                    </div>
+                </a>
+
+                <a href="certs/redhat_dev.pdf" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="cert-badge">
+                        <div class="cert-icon">🎩</div>
+                        <div>Red Hat Certified Enterprise Application Developer</div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2025 Mohan Rajesh Dasari. All rights reserved.</p>
+</footer>
+
+<script>
+    function showSection(sectionId) {
+        // Hide all sections
+        document.querySelectorAll('.section').forEach(section => {
+            section.classList.remove('active');
+        });
+
+        // Remove active from all buttons
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+
+        // Show selected section
+        document.getElementById(sectionId).classList.add('active');
+
+        // Highlight active button
+        event.target.classList.add('active');
+    }
+</script>
+</body>
+</html>
